@@ -218,7 +218,7 @@ func get_maps_by_category_vi(category_vi: String, exclude_codes: Array[String] =
 func _ensure_theme_dirs() -> void:
 	if not _theme_dirs_low.is_empty():
 		return
-	for dname: String in DirAccess.get_directories_at(THEME_FX_ROOT):
+	for dname: String in DirAccess.get_directories_at(ProjectSettings.globalize_path(THEME_FX_ROOT)):
 		_theme_dirs_low[dname.to_lower()] = dname
 
 func get_map_vi_info(map_code: String) -> Dictionary:
