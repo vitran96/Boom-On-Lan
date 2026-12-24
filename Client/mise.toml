@@ -1,3 +1,6 @@
+[tools]
+uv = "0.13.10" # dependencies of tools/*.py, see pyproject.toml
+
 [tasks.run]
 description = "Run the game"
 run = "godot --path ."
@@ -9,3 +12,7 @@ run = "timeout 60 godot --headless --path . --script"
 [tasks.test-scene]
 description = "Run one scene test: mise //Client:test-scene res://scenes/test_map_view_integration.tscn"
 run = "timeout 60 godot --headless --path ."
+
+[tasks.py]
+description = "Run a Python tool with its dependencies: mise //Client:py tools/preview.py"
+run = "uv run"

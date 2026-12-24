@@ -38,7 +38,7 @@ node scripts/import-assets.mjs <assets folder>   # copies about 1.7 GB to Client
 godot --path Client
 ```
 
-[mise](https://mise.jdx.dev) is optional: Godot 4.7.2 and Node installed any other way work too. Python is only needed for the generators in `Client/tools/`.
+[mise](https://mise.jdx.dev) is optional: Godot 4.7.2 and Node installed any other way work too. Python and uv are only needed for the generators in `Client/tools/`; run those with `mise //Client:py tools/<name>.py`, which installs their packages by itself.
 
 ### Windows
 

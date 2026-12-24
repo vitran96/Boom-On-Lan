@@ -31,4 +31,5 @@ exports/
 
 # Python tools
 __pycache__/
+.venv/
 *.pyc
