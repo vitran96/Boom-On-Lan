@@ -1,3 +1,12 @@
+experimental_monorepo_root = true
+
+[monorepo]
+config_roots = ["Client", "docs", "scripts"]
+
+[settings]
+experimental = true # monorepo tasks need it
+
+# Shared by every sub-project; each one's mise.toml holds its own tasks.
 [tools]
 python = "3.15.3" # Client/tools/*.py
 node = "26.15.1" # scripts/*.mjs

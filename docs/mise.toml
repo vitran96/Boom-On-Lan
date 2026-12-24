@@ -1,0 +1,3 @@
+[tasks.diff-migration]
+description = "List differences between docs/migration and Client/docs/migration"
+run = "diff -rq migration ../Client/docs/migration || [ $? -eq 1 ]"

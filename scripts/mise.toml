@@ -1,0 +1,12 @@
+[tasks.import-assets]
+description = "Copy decoded assets into Client/Assets: mise //scripts:import-assets <folder>"
+dir = "{{cwd}}" # so a relative <folder> resolves from where you are
+run = "node {{config_root}}/import-assets.mjs"
+
+[tasks.build]
+description = "Export the Linux build to build/linux"
+run = "node build-game.mjs"
+
+[tasks.test]
+description = "Test the scripts"
+run = "node --test *.test.mjs"

@@ -24,6 +24,8 @@ timeout 60 godot --headless --path Client res://scenes/test_map_view_integration
 nix develop .#re                          # Ghidra and Wine, for the original client in out/
 ```
 
+The game, build and test commands are also mise monorepo tasks, runnable from any folder: `mise tasks --all` lists them, `mise //Client:run` runs one. Tools are pinned in the root `mise.toml`; `Client/`, `docs/` and `scripts/` each have a `mise.toml` with only their tasks. `boom-on-lan.code-workspace` opens those three folders in VS Code.
+
 - **Always use `timeout`.** A failed `assert` stops the test before `quit()`, so Godot hangs instead of exiting non-zero. Look for `SCRIPT ERROR` in the output.
 - `build-game.mjs` enters the `flake.nix` dev shell itself (pinned Godot and export templates, 1.3 GB on first use). `mise.toml` pins Node, Python and the Godot used for playing and testing; keep its Godot version equal to the flake's.
 - `Client/tools/*.py` generate files in `Client/data/`. Some need Pillow, and `extract_vn_data.py` expects `AnalizeVNClient/` and `AnalizeTWClient/` at the repo root.

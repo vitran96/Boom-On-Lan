@@ -1,0 +1,9 @@
+{
+  "folders": [{ "path": "Client" }, { "path": "docs" }, { "path": "scripts" }],
+  "settings": {
+    // The git repo and .gitignore are one level above these folders.
+    "git.openRepositoryInParentFolders": "always",
+    "search.useParentIgnoreFiles": true,
+    "files.watcherExclude": { "**/Assets/**": true, "**/.godot/**": true }
+  }
+}

@@ -1,0 +1,11 @@
+[tasks.run]
+description = "Run the game"
+run = "godot --path ."
+
+[tasks.test]
+description = "Run one SceneTree test: mise //Client:test res://tools/test_bomb_objects.gd"
+run = "timeout 60 godot --headless --path . --script"
+
+[tasks.test-scene]
+description = "Run one scene test: mise //Client:test-scene res://scenes/test_map_view_integration.tscn"
+run = "timeout 60 godot --headless --path ."
