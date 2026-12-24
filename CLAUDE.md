@@ -14,6 +14,7 @@ A Godot 4.7 (GDScript only) port of the original Boom Online / Crazy Arcade clie
 node scripts/import-assets.mjs <folder>   # copy decoded assets into Client/Assets (required before anything else)
 godot --path Client                       # run the game
 node scripts/build-game.mjs               # Linux export to build/linux, start with build/linux/run.sh
+node scripts/build-game.mjs --target windows   # Windows export to build/windows
 node --test scripts/*.test.mjs            # tests for the scripts
 
 # One Godot test: most are `extends SceneTree` scripts
@@ -28,6 +29,7 @@ The game, build and test commands are also mise monorepo tasks, runnable from an
 
 - **Always use `timeout`.** A failed `assert` stops the test before `quit()`, so Godot hangs instead of exiting non-zero. Look for `SCRIPT ERROR` in the output.
 - `build-game.mjs` enters the `flake.nix` dev shell itself (pinned Godot and export templates, 1.3 GB on first use). `mise.toml` pins Node, Python and the Godot used for playing and testing; keep its Godot version equal to the flake's.
+- `.github/workflows/build.yml` exports Linux and Windows without `Assets/`. The guide for players and new developers is `docs/SETUP.md`; keep it in step with the build script and the key map.
 - `Client/tools/*.py` generate files in `Client/data/`. Some need Pillow, and `extract_vn_data.py` expects `AnalizeVNClient/` and `AnalizeTWClient/` at the repo root.
 
 ### Tests that already fail

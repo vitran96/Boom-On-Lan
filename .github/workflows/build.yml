@@ -1,0 +1,45 @@
+name: Build game
+
+on:
+  workflow_dispatch: # the button only shows once this file is on the default branch
+  push:
+    paths: [Client/**, scripts/build-game.mjs, flake.nix, flake.lock, .github/workflows/build.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        target: [linux, windows]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      # Assets/ is proprietary and not in the repo, so players add it themselves.
+      - run: node scripts/build-game.mjs --target ${{ matrix.target }} --no-assets
+      # Uploaded artifacts lose the executable bit, a tar inside keeps it.
+      - if: matrix.target == 'linux'
+        run: |
+          tar -czf BomOnLan-linux.tar.gz -C build/linux .
+          rm -r build/linux/*
+          mv BomOnLan-linux.tar.gz build/linux/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BomOnLan-${{ matrix.target }}
+          path: build/${{ matrix.target }}
+          if-no-files-found: error
+
+  windows-starts:
+    needs: export
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: BomOnLan-windows
+      # Only proves that the exe and its .pck load: without Assets/ there is nothing to play.
+      - shell: bash
+        run: timeout 60 ./BomOnLan.exe --headless --quit-after 60

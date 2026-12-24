@@ -4,7 +4,7 @@ dir = "{{cwd}}" # so a relative <folder> resolves from where you are
 run = "node {{config_root}}/import-assets.mjs"
 
 [tasks.build]
-description = "Export the Linux build to build/linux"
+description = "Export the game to build/<target>: mise //scripts:build [--target linux|windows]"
 run = "node build-game.mjs"
 
 [tasks.test]

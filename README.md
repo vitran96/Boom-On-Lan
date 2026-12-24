@@ -3,3 +3,4 @@
 For All Dev love Boom
 Contact me to get Resources, rebuild in process
 
+How to set up, build and play: [docs/SETUP.md](docs/SETUP.md)

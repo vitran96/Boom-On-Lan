@@ -11,4 +11,5 @@ test('--help only prints usage and unknown options are rejected', () => {
   assert.equal(help.status, 0);
   assert.match(help.stdout, /^Usage:/);
   assert.equal(run('--relase').status, 1);
+  assert.match(run('--target', 'mac').stderr, /Unknown target: mac/);
 });
