@@ -1,4 +1,5 @@
 ---
+name: parity-review
 description: Independent Reviewer (fresh session) - re-check specs against the original functions and audit the diff
 ---
 1. Do not trust the existing spec. Re-fetch the same functions via `ida-pro` MCP (`ca_unpacked.exe.i64`; do not use REA MCP) — and cross-check `ca.exe.c` / `ca.exe.g.c` snippets if needed — then compare statement by statement with `docs/migration/specs/<system>.md`. Report mismatches, missing branches, wrong constants, or evidence that does not support its claim.

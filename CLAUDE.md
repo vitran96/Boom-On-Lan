@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Claude format is the source of truth; `AGENTS.md` and `GEMINI.md` only point here. Run the `ai-agnostic-sync` skill after editing.
+Claude format is the source of truth; `AGENTS.md`, `GEMINI.md` and `.agents/skills/` only point here and to `.claude/`. Run the `ai-agnostic-sync` skill after editing.
 
 ## What this is
 
@@ -61,7 +61,7 @@ As of 2026-12-23, 31 of the 40 `Client/tools/test_*.gd` tests pass. These 9 fail
 
 ## Porting rules
 
-Full rules are in `Client/.agent/rules/`, role workflows in `Client/.agent/workflows/`. The essentials:
+Full rules are in `.claude/rules/`, role workflows are the skills in `.claude/skills/` (`architect`, `analyst`, `porter`, `godot-adapter`, `parity-review`, `qa-parity`). The essentials:
 
 - Write Godot code from `docs/migration/specs/`. Every spec claim needs evidence (function address plus pseudocode). Write `UNKNOWN: <question>` rather than guessing.
 - Never read `ca.exe.c` or `ca.exe.g.c` whole; use the `ida-pro` MCP on `ca_unpacked.exe.i64` or targeted greps. The original client folder is read-only.

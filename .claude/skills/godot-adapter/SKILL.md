@@ -1,4 +1,5 @@
 ---
+name: godot-adapter
 description: Godot Specialist - scenes, rendering, input, audio, timing and network glue for the ported logic
 ---
 1. Read the assigned task file, the relevant specs and `docs/migration/architecture_map.md`.

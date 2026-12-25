@@ -1,3 +1,8 @@
+---
+paths:
+  - "Client/**"
+  - "docs/migration/**"
+---
 # Multi-Agent Team Guardrails
 
 ## 1. Scope & Read-Only Source
@@ -15,7 +20,7 @@
 ## 3. Anti-Fabrication
 - No behavior without evidence. Use `UNKNOWN` instead of guessing.
 - Tests must NOT be the only proof: expected values must come from the original code evidence or from `docs/migration/golden/` (recorded from the original client), not only from the agent's own interpretation.
-- Do not mark a row `Verified` unless an independent check passed (see `/review` and `/qa-parity`).
+- Do not mark a row `Verified` unless an independent check passed (see `/parity-review` and `/qa-parity`).
 
 ## 4. Artifact Handoff
 - Update `parity_matrix.md` status (`Not Started` -> `In Progress` -> `Ported` -> `Verified`) only for symbols actually completed and tested.

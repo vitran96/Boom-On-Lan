@@ -1,4 +1,5 @@
 ---
+name: architect
 description: Tech Lead - inventory the decompiled client, design the Godot 4 architecture, split isolated tasks
 ---
 1. Do NOT write production port code in this workflow.

@@ -1,3 +1,8 @@
+---
+paths:
+  - "Client/**"
+  - "docs/migration/**"
+---
 # Decompiled C to Godot 4 Porting Standards
 
 ## 1. Source of Truth & Evidence
